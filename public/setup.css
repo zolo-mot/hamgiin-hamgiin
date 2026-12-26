@@ -1,0 +1,17 @@
+dialog { width: min(1080px, 94vw); max-width: none; height: 90vh; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); }
+dialog::backdrop { background: rgb(8 40 62 / .7); }
+dialog form { height: 100%; display: flex; flex-direction: column; }
+dialog header, dialog footer { padding: 18px 28px; display: flex; align-items: center; gap: 10px; }
+dialog footer { border-top: 1px solid #e4d9d4; }
+dialog h2 { font-size: 26px; font-weight: 800; }
+dialog h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.lists { flex: 1; overflow: auto; padding: 6px 28px 24px; display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: start; }
+.lists li { display: flex; gap: 4px; margin-bottom: 6px; }
+.lists input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #a88f85; border-radius: 8px; font-size: 16px; background: #fff; }
+dialog button { min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 15px; font-weight: 600; flex: none; }
+dialog button:hover { background: #f3ebe7; }
+dialog :focus-visible { outline-color: var(--lake); outline-offset: 1px; }
+dialog .save { margin-left: auto; padding: 0 22px; background: var(--lake); color: #fff; }
+dialog .save:hover { background: var(--deep); }
+dialog .error { color: var(--peak); font-weight: 600; }
+@media (max-width: 760px) { .lists { grid-template-columns: 1fr; } }

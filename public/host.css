@@ -1,0 +1,90 @@
+body { height: 100vh; overflow: hidden; }
+#island { position: fixed; right: -5vh; top: -2vh; height: 104vh; width: 104vh; }
+#island { transform-origin: 53.6% 46%; }
+.ready #island { animation: summit .6s .4s var(--ease-in-out); }
+@keyframes summit { 50% { transform: scale(1.04); } }
+#island path { fill: transparent; stroke: rgb(255 255 255 / .4); stroke-width: 2; transition: fill .4s var(--ease-out); }
+#island path.on { fill: var(--land); stroke: rgb(58 20 6 / .35); }
+[data-phase=final] #island { display: none; }
+
+#stage { position: fixed; inset: 0; padding: 6vh 5vw 11vh; }
+.left { width: 43vw; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 4vh; }
+.fit { font-weight: 880; line-height: 1; letter-spacing: -.03em; overflow-wrap: normal; }
+.title { height: 50vh; }
+.round { font-size: 2.8vh; font-weight: 500; }
+.lead { font-size: 4vh; line-height: 1.3; font-weight: 500; }
+.lead b { font-size: 9vh; line-height: 1; font-weight: 880; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+.lead .tail { display: block; height: 2.6em; font-size: 3vh; }
+.tick { display: inline-block; font-style: normal; animation: tick .2s var(--ease-out); }
+@keyframes tick { from { opacity: 0; transform: translateY(.25em); } }
+
+.join { display: flex; align-items: center; gap: 2.5vw; }
+.qr { flex: none; width: 34vh; height: 34vh; padding: 2vh; background: #fff; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.join p { font-size: 3.4vh; line-height: 1.35; font-weight: 500; }
+.join .url { margin-top: 1.5vh; font-size: 2.4vh; overflow-wrap: anywhere; }
+
+#joined { position: fixed; left: calc(100vw - 43vh); top: 46vh; width: 66vh; transform: translate(-50%, -50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2vh; }
+#joined button { min-height: 5.6vh; padding: 0 2vh; display: flex; align-items: center; gap: 1.2vh; border-radius: 1vh; background: #fff; color: var(--ink); font-size: 2.6vh; font-weight: 700; }
+#joined button:disabled { background: var(--deep); color: #cfe0ea; transform: scale(.94); }
+#joined button:disabled span { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) { #joined button:enabled:hover { background: var(--ink); color: #fff; } }
+#joined span { font-size: 3vh; font-weight: 400; }
+
+.runners { height: 38vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 3vh; }
+.runners li { display: grid; grid-template-columns: 16vh 1fr; align-items: baseline; font-size: 3vh; }
+.runners strong { font-size: 6vh; line-height: 1.05; font-weight: 850; letter-spacing: -.02em; }
+.runners .many { font-size: 3.6vh; line-height: 1.2; }
+.runners .new { animation: arrive .4s var(--ease-out); }
+@keyframes arrive { from { opacity: 0; transform: translateX(-3vw); } }
+
+.winner { position: fixed; inset: 0; }
+.winner i { position: absolute; inset: 0; animation: rise 1s var(--ease-in-out) backwards; }
+.winner i:nth-child(1) { background: var(--peak); }
+.winner i:nth-child(2) { background: var(--ridge); animation-delay: .22s; }
+.winner i:nth-child(3) { background: var(--steppe); animation-delay: .44s; }
+@keyframes rise { from { clip-path: circle(0 at calc(100vw - 43vh) 46vh); } to { clip-path: circle(150vw at calc(100vw - 43vh) 46vh); } }
+.winner div { position: absolute; inset: 7vh 5vw 13vh; color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; animation: appear .3s 1s backwards; }
+.contours { position: absolute; right: -5vh; top: -2vh; height: 104vh; width: 104vh; }
+.contours path { fill: none; stroke: rgb(58 20 6 / .16); stroke-width: 3; animation: appear .4s calc(1.1s + (10 - var(--i)) * 40ms) backwards; }
+.winner .fit { transform-origin: left; animation: crown .5s 1.1s var(--ease-out) backwards; }
+@keyframes crown { from { opacity: 0; transform: scale(.9); } }
+.winner h1 { font-size: 6vh; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; max-width: 70vw; }
+.winner .fit { height: 52vh; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+.winner p { font-size: 4vh; font-weight: 600; }
+@keyframes appear { from { opacity: 0; } }
+
+.final { height: 100%; display: flex; flex-direction: column; gap: 4vh; }
+.final h1 { font-size: 9vh; line-height: 1; font-weight: 880; letter-spacing: -.03em; }
+.final ul { flex: 1; min-height: 0; columns: 2; column-gap: 5vw; }
+.final li { animation: enter .3s calc(var(--i) * 80ms) var(--ease-out) backwards; break-inside: avoid; padding-bottom: 1em; }
+.final span { display: block; font-size: .62em; line-height: 1.3; }
+.final strong { display: block; font-weight: 800; line-height: 1.15; color: var(--steppe); }
+.final .none { font-weight: 400; color: #a9c6d8; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(1.2vh); } }
+
+.title { view-transition-name: title; }
+[data-change=sink] .title { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .3s; animation-timing-function: var(--ease-in-out); }
+[data-change=sink]::view-transition-old(root) { z-index: 1; mix-blend-mode: normal; animation: sink .5s var(--ease-in-out) both; }
+@keyframes sink { from { clip-path: circle(85vw at calc(100vw - 43vh) 46vh); } to { clip-path: circle(0 at calc(100vw - 43vh) 46vh); } }
+[data-change=sink]::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+
+#controls { position: fixed; left: 5vw; right: 5vw; bottom: 3vh; display: flex; gap: 8px; }
+#controls button { min-height: 40px; padding: 0 14px; font-size: 15px; font-weight: 600; border-radius: 8px; }
+#controls button:hover { background: rgb(8 70 108 / .55); }
+#controls .main { margin-left: auto; background: #fff; color: var(--ink); }
+body.ready #controls .main { background: var(--steppe); }
+#controls .main:hover { background: var(--steppe); }
+body.won #controls button:not(.main) { color: var(--ink); }
+body.won #controls button:not(.main):hover { background: rgb(58 20 6 / .12); }
+#notice { position: fixed; left: 50%; bottom: 10vh; transform: translateX(-50%); padding: 14px 20px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 600; border-radius: 10px; z-index: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .winner i, .winner .fit, .ready #island { animation: none; }
+  .winner, .runners .new, .tick, .final li { animation-name: appear; animation-duration: .3s; animation-delay: 0s; }
+  .winner div, .contours path { animation: none; }
+}

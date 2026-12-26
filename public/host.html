@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хамгийн хамгийн: дэлгэц</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="host.css">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <svg id="island" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+  <main id="stage"></main>
+  <nav id="controls">
+    <button data-do="setup">Тохиргоо</button>
+    <button data-do="full">Бүтэн дэлгэц</button>
+    <button data-do="back">Буцах</button>
+    <button data-do="advance" class="main"></button>
+  </nav>
+  <dialog id="setup" aria-label="Тохиргоо"></dialog>
+  <p id="notice" role="alert" hidden></p>
+  <script type="module" src="host.js"></script>
+</body>
+</html>

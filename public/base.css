@@ -1,0 +1,25 @@
+@font-face { font-family: Geologica; src: url(fonts/geologica-latin-wght-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: Geologica; src: url(fonts/geologica-cyrillic-wght-normal.woff2); font-weight: 100 900; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Geologica; src: url(fonts/geologica-cyrillic-ext-wght-normal.woff2); font-weight: 100 900; unicode-range: U+0460-048F, U+0492-04AF, U+04B2-052F, U+20B4; }
+
+:root {
+  --lake: #0b5a8a;
+  --deep: #08466c;
+  --shore: #6fa85b;
+  --steppe: #ffc629;
+  --ridge: #e8702a;
+  --peak: #9c2f14;
+  --ink: #3a1406;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--lake); color: #fff; font-family: Geologica, sans-serif; -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+button { transition: background-color .16s, color .16s, opacity .16s, transform .16s var(--ease-out); cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+button:active { transform: scale(.97); }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--steppe); outline-offset: 3px; }
+ul, ol { list-style: none; padding: 0; }
